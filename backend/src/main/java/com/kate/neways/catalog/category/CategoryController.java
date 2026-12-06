@@ -1,4 +1,4 @@
-package com.kate.neways.catalog;
+package com.kate.neways.catalog.category;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;

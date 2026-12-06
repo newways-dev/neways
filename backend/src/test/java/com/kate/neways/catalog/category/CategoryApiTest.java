@@ -1,4 +1,4 @@
-package com.kate.neways.catalog;
+package com.kate.neways.catalog.category;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

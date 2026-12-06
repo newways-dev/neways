@@ -1,5 +1,6 @@
-package com.kate.neways.catalog;
+package com.kate.neways.catalog.product;
 
+import com.kate.neways.catalog.category.Category;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EntityListeners;

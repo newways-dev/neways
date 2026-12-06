@@ -1,4 +1,4 @@
-package com.kate.neways.catalog;
+package com.kate.neways.catalog.product;
 
 import jakarta.persistence.Embeddable;
 import org.hibernate.annotations.JdbcTypeCode;

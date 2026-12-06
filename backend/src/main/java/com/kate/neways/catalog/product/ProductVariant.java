@@ -1,4 +1,4 @@
-package com.kate.neways.catalog;
+package com.kate.neways.catalog.product;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -17,23 +17,24 @@ import java.time.Instant;
 import java.util.UUID;
 
 @Entity
-@Table(name = "category")
+@Table(name = "product_variant")
 @EntityListeners(AuditingEntityListener.class)
-public class Category {
+public class ProductVariant {
 
     @Id
     @UuidGenerator(style = UuidGenerator.Style.VERSION_7)
     private UUID id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "parent_id")
-    private Category parent;
-
-    @Column(nullable = false)
-    private String name;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "product_id")
+    private Product product;
 
     @Column(nullable = false, unique = true)
-    private String slug;
+    private String sku;
+
+    private String size;
+
+    private String color;
 
     @CreatedDate
     @Column(nullable = false, updatable = false)
@@ -43,29 +44,34 @@ public class Category {
     @Column(nullable = false)
     private Instant updatedAt;
 
-    protected Category() {
+    protected ProductVariant() {
     }
 
-    public Category(String name, String slug, Category parent) {
-        this.name = name;
-        this.slug = slug;
-        this.parent = parent;
+    public ProductVariant(Product product, String sku, String size, String color) {
+        this.product = product;
+        this.sku = sku;
+        this.size = size;
+        this.color = color;
     }
 
     public UUID getId() {
         return id;
     }
 
-    public Category getParent() {
-        return parent;
+    public Product getProduct() {
+        return product;
     }
 
-    public String getName() {
-        return name;
+    public String getSku() {
+        return sku;
     }
 
-    public String getSlug() {
-        return slug;
+    public String getSize() {
+        return size;
+    }
+
+    public String getColor() {
+        return color;
     }
 
     public Instant getCreatedAt() {

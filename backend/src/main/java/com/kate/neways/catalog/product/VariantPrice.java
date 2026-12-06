@@ -1,4 +1,4 @@
-package com.kate.neways.catalog;
+package com.kate.neways.catalog.product;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.EmbeddedId;
@@ -13,15 +13,16 @@ import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
+import java.math.BigDecimal;
 import java.time.Instant;
 
 @Entity
-@Table(name = "stock")
+@Table(name = "variant_price")
 @EntityListeners(AuditingEntityListener.class)
-public class Stock {
+public class VariantPrice {
 
     @EmbeddedId
-    private StockId id;
+    private VariantPriceId id;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @MapsId("variantId")
@@ -29,12 +30,12 @@ public class Stock {
     private ProductVariant variant;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @MapsId("locationId")
-    @JoinColumn(name = "location_id")
-    private Location location;
+    @MapsId("currencyCode")
+    @JoinColumn(name = "currency_code")
+    private Currency currency;
 
-    @Column(nullable = false)
-    private int quantity;
+    @Column(nullable = false, precision = 12, scale = 2)
+    private BigDecimal amount;
 
     @CreatedDate
     @Column(nullable = false, updatable = false)
@@ -44,17 +45,17 @@ public class Stock {
     @Column(nullable = false)
     private Instant updatedAt;
 
-    protected Stock() {
+    protected VariantPrice() {
     }
 
-    public Stock(ProductVariant variant, Location location, int quantity) {
-        this.id = new StockId(variant.getId(), location.getId());
+    public VariantPrice(ProductVariant variant, Currency currency, BigDecimal amount) {
+        this.id = new VariantPriceId(variant.getId(), currency.getCode());
         this.variant = variant;
-        this.location = location;
-        this.quantity = quantity;
+        this.currency = currency;
+        this.amount = amount;
     }
 
-    public StockId getId() {
+    public VariantPriceId getId() {
         return id;
     }
 
@@ -62,12 +63,12 @@ public class Stock {
         return variant;
     }
 
-    public Location getLocation() {
-        return location;
+    public Currency getCurrency() {
+        return currency;
     }
 
-    public int getQuantity() {
-        return quantity;
+    public BigDecimal getAmount() {
+        return amount;
     }
 
     public Instant getCreatedAt() {

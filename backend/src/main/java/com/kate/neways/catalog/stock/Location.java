@@ -1,4 +1,4 @@
-package com.kate.neways.catalog;
+package com.kate.neways.catalog.stock;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

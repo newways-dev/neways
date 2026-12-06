@@ -1,5 +1,15 @@
 package com.kate.neways.catalog;
 
+import com.kate.neways.catalog.category.Category;
+import com.kate.neways.catalog.product.Currency;
+import com.kate.neways.catalog.product.Product;
+import com.kate.neways.catalog.product.ProductVariant;
+import com.kate.neways.catalog.product.VariantPrice;
+import com.kate.neways.catalog.product.VariantPriceId;
+import com.kate.neways.catalog.stock.Location;
+import com.kate.neways.catalog.stock.Stock;
+import com.kate.neways.catalog.stock.StockId;
+
 import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
