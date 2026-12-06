@@ -1,1 +1,4 @@
-databaseChangeLog: []
+databaseChangeLog:
+  - include:
+      file: changes/0001-catalog-schema.sql
+      relativeToChangelogFile: true

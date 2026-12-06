@@ -22,3 +22,4 @@ This folder records the significant decisions made while building neways: what w
 | [0004](0004-catalog-product-variant-stock.md) | Catalog model: product, variant, stock per location | accepted |
 | [0005](0005-prices-and-currencies.md) | Prices in a separate table, NUMERIC(12,2), currency reference table | accepted |
 | [0006](0006-uuidv7-primary-keys.md) | UUIDv7 primary keys | accepted |
+| [0007](0007-catalog-schema-details.md) | Catalog schema details | accepted |
