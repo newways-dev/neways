@@ -10,4 +10,6 @@ public interface AppUserRepository extends JpaRepository<AppUser, UUID> {
 
     @EntityGraph(attributePaths = "roles")
     Optional<AppUser> findByEmail(String email);
+
+    boolean existsByEmail(String email);
 }
