@@ -25,3 +25,4 @@ This folder records the significant decisions made while building neways: what w
 | [0007](0007-catalog-schema-details.md) | Catalog schema details | accepted |
 | [0008](0008-catalog-packages-by-feature.md) | Catalog code is split into packages by feature | accepted |
 | [0009](0009-catalog-api-conventions.md) | Catalog API conventions: DTOs, separate queries, ProblemDetail | accepted |
+| [0010](0010-session-cookie-authentication.md) | Session cookie authentication | accepted |
