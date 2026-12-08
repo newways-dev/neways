@@ -27,3 +27,4 @@ This folder records the significant decisions made while building neways: what w
 | [0009](0009-catalog-api-conventions.md) | Catalog API conventions: DTOs, separate queries, ProblemDetail | accepted |
 | [0010](0010-session-cookie-authentication.md) | Session cookie authentication | accepted |
 | [0011](0011-accounts-registration-and-login.md) | Accounts, registration and login | accepted |
+| [0012](0012-guest-cart.md) | Guest cart | accepted |
